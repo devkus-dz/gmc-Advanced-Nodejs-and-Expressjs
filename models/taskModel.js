@@ -1,6 +1,7 @@
 // src/models/taskModel.js
 class TaskModel {
   constructor() {
+    // tasks variable is the database of the project
     this.tasks = [
       { id: 1, title: "Learn Node.js", ownerId: "user456", completed: true },
       { id: 2, title: "Master MVC Architecture", ownerId: "user123", completed: false },
@@ -29,12 +30,10 @@ class TaskModel {
     return this.tasks.find(t => t.id === parseInt(id));
   }
 
-  // i added update method to complete CRUD operations
   update(id, data) {
     const taskIndex = this.tasks.findIndex(t => t.id === parseInt(id));
     if (taskIndex === -1) return null;
 
-    // Merge old data with new data (excluding id and ownerId for security)
     const { id: _, ownerId: __, ...updateData } = data; 
     this.tasks[taskIndex] = { ...this.tasks[taskIndex], ...updateData };
     

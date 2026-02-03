@@ -42,7 +42,6 @@ app.use(xss());
 app.use(passport.initialize());
 
 // --- ROUTES ---
-// On Express 4, we can use simple strings again
 app.use('/api/auth', authRouter);
 app.use('/api/tasks', taskRouter);
 
@@ -53,7 +52,6 @@ app.all('*', (req, res, next) => {
   next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404));
 });
 
-// Global Error Handler
 // Centralized Global Error Handling Middleware
 app.use((err, req, res, next) => {
   err.statusCode = err.statusCode || 500;
@@ -65,7 +63,7 @@ app.use((err, req, res, next) => {
     res.status(err.statusCode).json({
       status: err.status,
       message: err.message,
-      stack: err.stack, // Include stack only here
+      stack: err.stack,
       error: err
     });
   } else {
